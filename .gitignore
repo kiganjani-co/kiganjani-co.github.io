@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+pnpm-workspace.yaml
+
+# Build outputs
+docs/
+.cache/
+.vite/
+
+# Astro
+.astro/
+
+# Environment files
+.env*
+!.env.example
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+*-debug.log*
+
+# IDE/Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+.tmp-*
+.claude-replay.*
+
+# Vercel
+.vercel
+
+# Misc
+*.timestamp-*

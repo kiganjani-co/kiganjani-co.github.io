@@ -1,0 +1,221 @@
+---
+import "../styles/global.css";
+import MobileStickyCTA from "../components/MobileStickyCTA.astro";
+import CookieNotice from "../components/CookieNotice";
+import type { Lang } from "../i18n/copy";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  lang?: Lang;
+  alternates?: boolean;
+}
+
+const {
+  title = "Kiganjani Co. — Websites, E-Commerce & Applications",
+  description = "Dar es Salaam web design agency building fast websites, e-commerce stores with M-Pesa checkout and custom web apps for Tanzanian businesses.",
+  ogImage = "https://kiganjani-co.tech/og-image.png",
+  noindex = false,
+  lang = "en",
+  alternates = true,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, "https://kiganjani-co.tech");
+
+// hreflang alternates: /sw/* mirrors every main page; blog/404 opt out.
+const pathname = Astro.url.pathname;
+const enPath = lang === "sw" ? pathname.replace(/^\/sw/, "") || "/" : pathname;
+const swPath = lang === "sw" ? pathname : pathname === "/" ? "/sw/" : `/sw${pathname}`;
+
+const jsonLD = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Kiganjani Co.",
+  url: "https://kiganjani-co.tech/",
+  image: ogImage,
+  description,
+  email: "wbalaile@kiganjani-co.tech",
+  telephone: "+255782506217",
+  founder: {
+    "@type": "Person",
+    name: "William Balaile",
+    jobTitle: "Founder & Digital Strategist",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Dar es Salaam",
+    addressCountry: "TZ",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: -6.7924,
+    longitude: 39.2083,
+  },
+  areaServed: {
+    "@type": "Country",
+    name: "Tanzania",
+  },
+  priceRange: "$$",
+  sameAs: [
+    "https://instagram.com/kiganjani.co",
+    "https://www.facebook.com/KiganjaniTechCo",
+    "https://www.linkedin.com/company/kiganjani-co",
+    "https://www.youtube.com/@kiganjanico",
+  ],
+  openingHours: "Mo-Fr 08:00-18:00",
+  makesOffer: [
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website Design" } },
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "E-Commerce Platform" } },
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web Applications" } },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+    <link rel="canonical" href={canonicalURL} />
+    {alternates && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(enPath, "https://kiganjani-co.tech")} />
+        <link rel="alternate" hreflang="sw" href={new URL(swPath, "https://kiganjani-co.tech")} />
+        <link rel="alternate" hreflang="x-default" href={new URL(enPath, "https://kiganjani-co.tech")} />
+      </>
+    )}
+
+    <!-- Preconnect to external origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="Kiganjani Co." />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#00d2b5" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-icon-57x57.png" />
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-icon-60x60.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon/apple-icon-72x72.png" />
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon/apple-icon-76x76.png" />
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon/apple-icon-114x114.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon/apple-icon-120x120.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon/apple-icon-144x144.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon/apple-icon-152x152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-icon-180x180.png" />
+    <link rel="apple-touch-icon" href="/favicon/apple-icon.png" />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLD)} />
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J9NM54JYEC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-J9NM54JYEC");
+    </script>
+
+    <!-- Metricool -->
+    <script is:inline>
+      function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"227827d859a87e152a7f7cb498558129"})});
+    </script>
+
+    <!-- Dark mode: run early to prevent flash -->
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (stored === "dark" || (!stored && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+
+    <!-- Locale redirect: Swahili-preferred browsers land on /sw/ -->
+    <script is:inline>
+      (function () {
+        try {
+          if (sessionStorage.getItem("langChecked")) return;
+          sessionStorage.setItem("langChecked", "1");
+          var lang = (navigator.language || navigator.languages?.[0] || "").toLowerCase();
+          if (lang.startsWith("sw") && location.pathname === "/") {
+            location.replace("/sw/");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-teal focus:px-4 focus:py-2 focus:text-black"
+    >
+      Skip to content
+    </a>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <MobileStickyCTA lang={lang} />
+    <CookieNotice client:load lang={lang} />
+
+    <!-- GA4 click tracking: any element with data-track fires a gtag event.
+         data-form-start="qualify" additionally fires form_start (external form). -->
+    <script is:inline>
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        var el = t && t.closest ? t.closest("[data-track]") : null;
+        if (!el || typeof window.gtag !== "function") return;
+        var params = {};
+        Object.keys(el.dataset).forEach(function (k) {
+          if (k !== "track" && k !== "formStart") params[k] = el.dataset[k];
+        });
+        window.gtag("event", el.dataset.track, params);
+        if (el.dataset.formStart) {
+          window.gtag("event", "form_start", { form: el.dataset.formStart });
+        }
+      });
+    </script>
+
+    <!-- Vercel Analytics (optional — remove if not needed) -->
+  </body>
+</html>
